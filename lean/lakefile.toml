@@ -1,0 +1,11 @@
+name = "frequency344"
+version = "0.1.0"
+defaultTargets = ["Frequency344"]
+
+[[lean_lib]]
+name = "Frequency344"
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.33.1"
