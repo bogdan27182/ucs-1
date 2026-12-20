@@ -11,7 +11,7 @@ The proof uses the analytic estimates of [Shao and Zhou, version 1](https://aixi
 | Directory | Contents |
 | --- | --- |
 | [code/](code/) | Verification programs, input data and instructions for the finite comparisons in Section 8 |
-| [lean/](lean/) | Lean 4 proof of Theorem A from explicit entropy estimates, and proofs of Proposition 5.2, Lemma 5.4 and Lemma 6.2 for finite laws |
+| [lean/](lean/) | Lean 4 proof of Theorem A from explicit bounds on the scores, with proofs of Lemma 3.1, the cost inequality (4.1), Proposition 5.2, Lemma 5.4 and Lemma 6.2 |
 
 ## Reproduce the finite comparisons
 

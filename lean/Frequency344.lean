@@ -1,5 +1,5 @@
-import Frequency344.Entropy
-import Frequency344.Plane
+import Frequency344.Core
+import Frequency344.Signal
 
 /-! A finite family can have infinite members. Reduce to the finite
 set of its nonzero incidence patterns, then apply the entropy argument.
@@ -7,6 +7,7 @@ The only external hypothesis of the final result is EntropyInputs. -/
 
 noncomputable section
 namespace Frequency344
+open Finset (card_pos)
 open scoped Classical
 universe u
 
@@ -15,14 +16,19 @@ variable {α : Type u}
 def frequency (F : Finset (Set α)) (x : α) : ℝ :=
   ((F.filter (fun A => x ∈ A)).card : ℝ) / F.card
 
-/-- External mathematical input for a finite ground set. These are precisely
-the data needed from the entropy construction and the numerical lower
-bounds. They do not include the averaged inequality or the final rate. -/
+/-- The estimates which are not proved here. For every t with t p* ≤ p the ground set
+is split into the tail, listed in the order of the shifts, and the core, which consists
+of R and M. The entropies, the costs and the correction A are those of the actual
+family. The hypothesis supplies scores for which the bounds on the intervals, Lemma 2.1
+and Proposition 2.3 hold. -/
 def EntropyInputs : Prop :=
-  ∀ {β : Type u} [Finite β] (G : Finset (Set β)), UnionClosed G →
-    1 < G.card → (∀ x, ∃ A ∈ G, x ∈ A) →
-    ∀ t : ℝ, 0 < t → t ≤ 1 → (∀ x, t * frequency G x ≤ p) →
-    ∃ (d : Experiment) (x : Exposure G t d) (A tail : ℝ), External G t d x A tail
+  ∀ {β : Type u} [Finite β] (G : Finset (Set β)) (closed : UnionClosed G) (big : 1 < G.card),
+    (∀ x, ∃ A ∈ G, x ∈ A) →
+    ∀ (t : ℝ) (pos : 0 < t) (le_one : t ≤ 1), (∀ x, t * frequency G x ≤ p) →
+    ∃ (tail : List β) (r s : ℕ) (R : Fin r → β) (M : Fin s → β) (x : Scores r s),
+      (∀ i, i ∈ tail ↔ i ∉ Set.range R ∪ Set.range M) ∧
+      (Setting.rows ⟨G, t, tail, closed, card_pos.mp (Nat.zero_lt_of_lt big), pos, le_one⟩).Inputs
+        R M ((2 * t - t ^ 2) * Real.log G.card) x
 
 private theorem finite_ground (input : EntropyInputs.{u}) [Finite α]
     (G : Finset (Set α)) (hu : UnionClosed G) (hn : 1 < G.card)
@@ -35,9 +41,17 @@ private theorem finite_ground (input : EntropyInputs.{u}) [Finite α]
   intro t ht ht₁ htp
   have hall (y : α) : t * frequency G y ≤ p :=
     (mul_le_mul_of_nonneg_left (hmax y (Finset.mem_univ _)) ht.le).trans htp
-  obtain ⟨d, expo, A, tail, h⟩ := input G hu hn hc t ht ht₁ hall
-  have hg : G.Nonempty := Finset.card_pos.mp (by omega)
-  exact entropy_rate ht (Real.log_pos (by exact_mod_cast hn)) (h.estimates hu hg)
+  obtain ⟨tail, r, s, R, M, scores, split, h⟩ := input G hu hn hc t ht ht₁ hall
+  let z : Setting α := ⟨G, t, tail, hu, card_pos.mp (Nat.zero_lt_of_lt hn), ht, ht₁⟩
+  have all : Set.range R ∪ Set.range M = z.rows.V := by
+    ext i
+    exact (not_iff_comm.mp (split i).symm).symm
+  have hp (i : α) : z.rows.prob i ≤ p := by
+    rw [Setting.prob_rows]
+    exact hall i
+  have e := Rows.estimates all hp (Setting.union_entropy (z := z)) h
+  rw [Setting.row_entropy] at e
+  exact entropy_rate ht (Real.log_pos (by exact_mod_cast hn)) e
 
 section Incidence
 
@@ -97,9 +111,7 @@ theorem projected_frequency (s : Pattern F) :
 
 end Incidence
 
-/-- Conditional version of the theorem in the note, for arbitrary ground
-sets. The analytic entropy estimates and the construction of the lower
-scores are the remaining proof obligations. -/
+/-- Theorem A for arbitrary ground sets, under the hypothesis EntropyInputs. -/
 theorem frequency_bound_of_entropy (input : EntropyInputs.{u})
     (F : Finset (Set α)) (hu : UnionClosed F) (hn : ∃ A ∈ F, A.Nonempty) :
     ∃ x : α, (∃ A ∈ F, x ∈ A) ∧ (701604297 : ℝ) / 1735355000 ≤ frequency F x := by

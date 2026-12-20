@@ -6,16 +6,21 @@ are stated as hypotheses so the external proof obligations are visible. -/
 noncomputable section
 namespace Frequency344
 
-/-- Finite public outcomes. Group clocks by order and by the vector of
-rounded nodes. Each coordinate has its own marginal clock law. -/
+/-- Finitely many coordinates and public outcomes. For every coordinate the node
+has the clock law. The entries are indexed by the coordinate and not by its
+position, since the law of the node given the position is different. -/
 structure Experiment where
-  coreSize : ℕ
-  outcomes : ℕ
-  prob : Fin outcomes → ℝ
-  entry : Fin coreSize → Fin outcomes → Entry
+  Coord : Type
+  Outcome : Type
+  [coords : Fintype Coord]
+  [outcomes : Fintype Outcome]
+  prob : Outcome → ℝ
+  entry : Coord → Outcome → Entry
   nonneg : ∀ a, 0 ≤ prob a
   totalMass : ∑ a, prob a = 1
   law : ∀ i, ClockLaw prob (fun a => (entry i a).table.node)
+
+attribute [instance] Experiment.coords Experiment.outcomes
 
 def Experiment.total (d : Experiment) (f : Entry → ℝ) : ℝ :=
   ∑ i, avg d.prob (fun a => f (d.entry i a))

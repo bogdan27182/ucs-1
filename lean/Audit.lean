@@ -1,8 +1,32 @@
 import Frequency344
 
 #print Frequency344.EntropyInputs
-#print Frequency344.External
-#print Frequency344.Exposure
+#print Frequency344.Setting
+#print Frequency344.shift
+#print Frequency344.Setting.label
+#print Frequency344.Setting.rows
+#print Frequency344.Public.prob
+#print Frequency344.stageLaw
+#print Frequency344.Scores
+#print Frequency344.Rows.Inputs
+#print Frequency344.Rows.entryOf
+#print Frequency344.Rows.costOf
+#print Frequency344.Rows.baseCost
+#print Frequency344.Rows.costM
+#print Frequency344.Rows.costR
+#print Frequency344.Rows.free
+#print Frequency344.Rows.joint
+#print Frequency344.Rows.wide
+#print Frequency344.Rows.plain
+#print Frequency344.Rows.v
+#print Frequency344.Rows.β
+#print Frequency344.Rows.excess
+#print Frequency344.Rows.gain
+#print Frequency344.knot
+#print Frequency344.Rows.tailH
+#print Frequency344.Rows.labelH
+#print Frequency344.Rows.shiftH
+#print Frequency344.Rows.correctionA
 #print Frequency344.Entry.supported
 #print Frequency344.LocalBounds
 #check Frequency344.frequency_bound_of_entropy
@@ -20,6 +44,12 @@ import Frequency344
 #check @Frequency344.concave_right_half
 #check @Frequency344.plane_cell
 #check @Frequency344.plane_of_reduced
+#print Frequency344.J
+#print Frequency344.u
+#print Frequency344.rowAvg
+#print Frequency344.absence
+#check @Frequency344.pairing
+#check @Frequency344.Rows.cost
 
 #print axioms Frequency344.reserve
 #print axioms Frequency344.mix_bound
@@ -38,8 +68,6 @@ import Frequency344
 #print axioms Frequency344.coordinate
 #print axioms Frequency344.core_cost
 #print axioms Frequency344.balance
-#print axioms Frequency344.union_cap
-#print axioms Frequency344.exposure_chain
 #print axioms Frequency344.exact_bound
 #print axioms Frequency344.frequency_bound_of_entropy
 #print axioms Frequency344.endpoint_interpolation
@@ -61,3 +89,29 @@ import Frequency344
 #print axioms Frequency344.concave_right_half
 #print axioms Frequency344.plane_cell
 #print axioms Frequency344.plane_of_reduced
+#print axioms Frequency344.exists_shift
+#print axioms Frequency344.interval_weight
+#print axioms Frequency344.missing_le
+#print axioms Frequency344.pairing_rows
+#print axioms Frequency344.pairing
+#print axioms Frequency344.Space.entropy_cap
+#print axioms Frequency344.Rows.class_pairing
+#print axioms Frequency344.Rows.first_pairing
+#print axioms Frequency344.Rows.suffix
+#print axioms Frequency344.Rows.mask_class
+#print axioms Frequency344.Rows.second_pairing
+#print axioms Frequency344.Rows.cross_le_wide
+#print axioms Frequency344.Rows.cross_le_middle
+#print axioms Frequency344.Rows.middle_le_plain
+#print axioms Frequency344.Rows.union_chain
+#print axioms Frequency344.stage_first
+#print axioms Frequency344.stage_second
+#print axioms Frequency344.stage_mean
+#print axioms Frequency344.public_weight
+#print axioms Frequency344.Rows.averaged_suffix
+#print axioms Frequency344.Rows.union_identity
+#print axioms Frequency344.Rows.cost
+#print axioms Frequency344.Setting.row_entropy
+#print axioms Frequency344.Setting.union_entropy
+#print axioms Frequency344.Rows.node_law
+#print axioms Frequency344.Rows.estimates

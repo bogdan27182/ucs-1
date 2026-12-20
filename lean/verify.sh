@@ -20,12 +20,24 @@ compile() {
     echo "Checking $1.lean"
     lean -DwarningAsError=true "$1.lean" -o "$build/$1.olean"
 }
-{ compile Frequency344/Interpolation; compile Frequency344/Price; compile Frequency344/Corner; compile Frequency344/Plane; } & first=$!
-compile Frequency344/StripData
+# Independent files are compiled at the same time.
+all() { for module in "$@"; do compile "$module"; done; }
+all Frequency344/{Interpolation,Price,Corner,Plane,Pairing} & first=$!
+all Frequency344/{StripData,Bounds,Mixing,Clock} & second=$!
+compile Frequency344/Finite
 wait "$first"
-for module in Frequency344/{Bounds,Mixing,Clock,Balance,Entropy} Frequency344; do
-    compile "$module"
-done
+wait "$second"
+all Frequency344/{Order,Balance} & first=$!
+compile Frequency344/Rows
+wait "$first"
+compile Frequency344/Suffix & first=$!
+compile Frequency344/Masks
+wait "$first"
+compile Frequency344/Cost
+compile Frequency344/Core & first=$!
+compile Frequency344/Signal
+wait "$first"
+compile Frequency344
 lean -DwarningAsError=true Audit.lean | tee "$build/audit.txt"
 python3 -B -S - "$build/audit.txt" <<'PY'
 from pathlib import Path
@@ -33,7 +45,7 @@ import re
 import sys
 requested = re.findall(r"^#print axioms (\S+)$", Path("Audit.lean").read_text(), re.M)
 audit = Path(sys.argv[1]).read_text().splitlines()
-for name in ("frequency_bound_of_entropy", "frequency_gt_of_entropy"):
+for name in ("frequency_bound_of_entropy", "frequency_gt_of_entropy", "Rows.cost"):
     if "Frequency344." + name not in requested:
         raise SystemExit("missing final audit")
 for name in requested:
